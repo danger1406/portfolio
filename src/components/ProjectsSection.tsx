@@ -143,7 +143,7 @@ const ProjectsSection = () => {
         {/* Add the button here */}
         <div className="text-center mt-12">
           <a
-            href="YOUR_GITHUB_PROFILE_URL"
+            href="https://github.com/saimani1232"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-3 rounded-lg text-white font-bold transition-all duration-300 hover:scale-105 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-xl"
