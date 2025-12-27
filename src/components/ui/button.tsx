@@ -13,7 +13,7 @@ const buttonVariants = cva(
                 destructive:
                     "bg-gradient-to-r from-red-500 to-red-600 text-white shadow-lg shadow-red-500/25 hover:shadow-xl hover:shadow-red-500/40 hover:-translate-y-0.5",
                 outline:
-                    "border-2 border-slate-600 bg-transparent hover:bg-slate-800/50 hover:border-slate-500 hover:text-slate-50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/20 [.light_&]:border-slate-300 [.light_&]:hover:bg-slate-100 [.light_&]:hover:border-slate-400",
+                    "border-2 border-slate-600 bg-transparent hover:bg-slate-800/50 hover:border-slate-500 hover:text-slate-50 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-900/20 [.light_&]:border-slate-300 [.light_&]:text-slate-700 [.light_&]:hover:bg-slate-200 [.light_&]:hover:border-slate-400 [.light_&]:hover:text-slate-900",
                 secondary:
                     "bg-slate-800 text-slate-50 shadow-lg hover:bg-slate-700 hover:-translate-y-0.5 hover:shadow-xl [.light_&]:bg-slate-200 [.light_&]:text-slate-900 [.light_&]:hover:bg-slate-300",
                 ghost:

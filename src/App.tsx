@@ -4,7 +4,7 @@ import { StatsGrid } from "@/components/StatsGrid"
 import { ProjectsSection } from "@/components/ProjectsSection"
 import { SkillsSection } from "@/components/SkillsSection"
 import { ExperienceSection } from "@/components/ExperienceSection"
-import { Sun, Moon, ArrowUpRight } from "lucide-react"
+import { Sun, Moon, ArrowUpRight, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 // Theme context
@@ -18,6 +18,40 @@ export const useTheme = () => useContext(ThemeContext)
 
 function Navbar() {
   const { theme, toggleTheme } = useTheme()
+  const [activeSection, setActiveSection] = useState("")
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = ["projects", "skills", "experience"]
+      const scrollPosition = window.scrollY + 100
+
+      for (const section of sections) {
+        const element = document.getElementById(section)
+        if (element) {
+          const { offsetTop, offsetHeight } = element
+          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
+            setActiveSection(section)
+            return
+          }
+        }
+      }
+
+      // If at the top of the page, no section is active
+      if (window.scrollY < 300) {
+        setActiveSection("")
+      }
+    }
+
+    window.addEventListener("scroll", handleScroll)
+    handleScroll() // Check initial position
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
+
+  const navLinks = [
+    { href: "#projects", label: "Projects", id: "projects" },
+    { href: "#skills", label: "Skills", id: "skills" },
+    { href: "#experience", label: "Experience", id: "experience" },
+  ]
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b transition-all duration-300 ${theme === "dark"
@@ -29,34 +63,32 @@ function Navbar() {
           <span className="text-blue-500 transition-colors group-hover:text-blue-400">Sai Mani</span>{" "}
           <span className={`transition-colors ${theme === "dark" ? "text-slate-50 group-hover:text-slate-200" : "text-slate-900 group-hover:text-slate-700"}`}>Kumar</span>
         </a>
-        <div className="hidden md:flex items-center gap-8">
-          <a
-            href="#projects"
-            className={`text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 ${theme === "dark"
-              ? "text-slate-400 hover:text-slate-50"
-              : "text-slate-600 hover:text-slate-900"
-              }`}
-          >
-            Projects
-          </a>
-          <a
-            href="#skills"
-            className={`text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 ${theme === "dark"
-              ? "text-slate-400 hover:text-slate-50"
-              : "text-slate-600 hover:text-slate-900"
-              }`}
-          >
-            Skills
-          </a>
-          <a
-            href="#experience"
-            className={`text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 ${theme === "dark"
-              ? "text-slate-400 hover:text-slate-50"
-              : "text-slate-600 hover:text-slate-900"
-              }`}
-          >
-            Experience
-          </a>
+        <div className="hidden md:flex items-center gap-6">
+          {navLinks.map((link) => (
+            <a
+              key={link.id}
+              href={link.href}
+              className={`
+                relative text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 px-3 py-2
+                ${activeSection === link.id
+                  ? theme === "dark"
+                    ? "text-blue-400"
+                    : "text-blue-600"
+                  : theme === "dark"
+                    ? "text-slate-400 hover:text-slate-50"
+                    : "text-slate-600 hover:text-slate-900"
+                }
+              `}
+            >
+              {link.label}
+              {/* Active indicator */}
+              <span className={`
+                absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-blue-500 rounded-full
+                transition-all duration-300
+                ${activeSection === link.id ? "w-6 opacity-100" : "w-0 opacity-0"}
+              `} />
+            </a>
+          ))}
 
           {/* Theme Toggle */}
           <Button
@@ -75,13 +107,19 @@ function Navbar() {
             )}
           </Button>
 
+          {/* Resume Button - Enhanced */}
           <a
             href="https://drive.google.com/file/d/1poW7qOdgEJhKr9AmrNZz6lkZWK9yR_qx/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-semibold bg-gradient-to-r from-blue-500 to-blue-600 text-white px-5 py-2.5 rounded-lg hover:from-blue-600 hover:to-blue-700 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/25"
+            className="group relative inline-flex items-center gap-2 text-sm font-semibold px-5 py-2.5 rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-500/30"
           >
-            Resume
+            {/* Animated gradient background */}
+            <span className="absolute inset-0 bg-gradient-to-r from-blue-500 via-blue-600 to-cyan-500 bg-[length:200%_100%] animate-gradient-x" />
+            {/* Shine effect */}
+            <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+            <Download className="relative w-4 h-4 text-white" />
+            <span className="relative text-white">Resume</span>
           </a>
         </div>
 
