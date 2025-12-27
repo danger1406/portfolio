@@ -9,8 +9,8 @@ export function HeroSection() {
         <section className="min-h-screen flex flex-col justify-center px-6 py-20 relative overflow-hidden">
             {/* Gradient background effects */}
             <div className={`absolute inset-0 pointer-events-none ${theme === "dark"
-                    ? "bg-gradient-to-br from-blue-500/10 via-transparent to-emerald-500/5"
-                    : "bg-gradient-to-br from-blue-100/50 via-transparent to-emerald-100/30"
+                ? "bg-gradient-to-br from-blue-500/10 via-transparent to-emerald-500/5"
+                : "bg-gradient-to-br from-blue-100/50 via-transparent to-emerald-100/30"
                 }`} />
             <div className={`absolute top-1/4 -left-1/4 w-96 h-96 rounded-full blur-3xl pointer-events-none ${theme === "dark" ? "bg-blue-500/20" : "bg-blue-200/50"
                 }`} />
@@ -20,8 +20,8 @@ export function HeroSection() {
             <div className="max-w-5xl mx-auto w-full relative z-10">
                 {/* Status badge */}
                 <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-sm mb-8 backdrop-blur-sm ${theme === "dark"
-                        ? "border-slate-700 bg-slate-900/50 text-slate-400"
-                        : "border-slate-200 bg-white/50 text-slate-600"
+                    ? "border-slate-700 bg-slate-900/50 text-slate-400"
+                    : "border-slate-200 bg-white/50 text-slate-600"
                     }`}>
                     <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse" />
                     Open to opportunities
@@ -30,8 +30,8 @@ export function HeroSection() {
                 {/* Main heading */}
                 <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6">
                     <span className={`bg-clip-text text-transparent ${theme === "dark"
-                            ? "bg-gradient-to-r from-slate-50 via-slate-200 to-slate-400"
-                            : "bg-gradient-to-r from-slate-900 via-slate-700 to-slate-500"
+                        ? "bg-gradient-to-r from-slate-50 via-slate-200 to-slate-400"
+                        : "bg-gradient-to-r from-slate-900 via-slate-700 to-slate-500"
                         }`}>
                         Building Intelligent
                     </span>
@@ -53,11 +53,6 @@ export function HeroSection() {
                 {/* Stats highlight */}
                 <div className="flex flex-wrap items-center gap-4 mb-10">
                     <div className="flex items-center gap-2">
-                        <span className="text-3xl font-bold text-emerald-500">9.65</span>
-                        <span className={`text-sm ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>CGPA</span>
-                    </div>
-                    <div className={`w-px h-6 ${theme === "dark" ? "bg-slate-700" : "bg-slate-300"}`} />
-                    <div className="flex items-center gap-2">
                         <span className="text-2xl font-bold text-blue-500">200+</span>
                         <span className={`text-sm ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>Problems Solved</span>
                     </div>
@@ -65,6 +60,11 @@ export function HeroSection() {
                     <div className="flex items-center gap-2">
                         <span className={`text-2xl font-bold ${theme === "dark" ? "text-slate-200" : "text-slate-800"}`}>AWS</span>
                         <span className={`text-sm ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>Certified</span>
+                    </div>
+                    <div className={`w-px h-6 ${theme === "dark" ? "bg-slate-700" : "bg-slate-300"}`} />
+                    <div className="flex items-center gap-2">
+                        <span className="text-2xl font-bold text-yellow-500">5★</span>
+                        <span className={`text-sm ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}>HackerRank</span>
                     </div>
                 </div>
 
@@ -78,7 +78,7 @@ export function HeroSection() {
                     </Button>
                     <Button size="lg" variant="outline" asChild>
                         <a
-                            href="https://drive.google.com/file/d/1iGHTjeNTDMC5jjdfW84uyEm53PynlKPb/view?usp=drive_link"
+                            href="https://drive.google.com/file/d/1poW7qOdgEJhKr9AmrNZz6lkZWK9yR_qx/view?usp=sharing"
                             target="_blank"
                             rel="noopener noreferrer"
                         >
@@ -95,8 +95,8 @@ export function HeroSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`p-3 rounded-xl border transition-all duration-300 hover:scale-110 hover:-translate-y-1 group ${theme === "dark"
-                                ? "border-slate-700 bg-slate-900/50 hover:border-slate-500 hover:bg-slate-800"
-                                : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 shadow-sm"
+                            ? "border-slate-700 bg-slate-900/50 hover:border-slate-500 hover:bg-slate-800"
+                            : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 shadow-sm"
                             }`}
                     >
                         <svg className={`w-5 h-5 transition-colors ${theme === "dark" ? "text-slate-400 group-hover:text-slate-50" : "text-slate-600 group-hover:text-slate-900"
@@ -109,8 +109,8 @@ export function HeroSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={`p-3 rounded-xl border transition-all duration-300 hover:scale-110 hover:-translate-y-1 ${theme === "dark"
-                                ? "border-slate-700 bg-slate-900/50 hover:border-blue-500 hover:bg-blue-500/10"
-                                : "border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50 shadow-sm"
+                            ? "border-slate-700 bg-slate-900/50 hover:border-blue-500 hover:bg-blue-500/10"
+                            : "border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50 shadow-sm"
                             }`}
                     >
                         <svg className="w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="currentColor">
@@ -120,8 +120,8 @@ export function HeroSection() {
                     <a
                         href="mailto:macherlasaimani@gmail.com"
                         className={`p-3 rounded-xl border transition-all duration-300 hover:scale-110 hover:-translate-y-1 ${theme === "dark"
-                                ? "border-slate-700 bg-slate-900/50 hover:border-emerald-500 hover:bg-emerald-500/10"
-                                : "border-slate-200 bg-white hover:border-emerald-400 hover:bg-emerald-50 shadow-sm"
+                            ? "border-slate-700 bg-slate-900/50 hover:border-emerald-500 hover:bg-emerald-500/10"
+                            : "border-slate-200 bg-white hover:border-emerald-400 hover:bg-emerald-50 shadow-sm"
                             }`}
                     >
                         <svg className="w-5 h-5 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
