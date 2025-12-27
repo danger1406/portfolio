@@ -22,7 +22,7 @@ const projects = [
         github: "https://github.com/saimani1232/GestroBot",
         live: null,
         image: gestrobotImg,
-        color: "cyan", // Unique color
+        color: "cyan",
     },
     {
         title: "VoiceBridge",
@@ -32,7 +32,7 @@ const projects = [
         github: "https://github.com/saimani1232/alexa-wokwi-bridge",
         live: "https://alexa-wokwi-bridge.onrender.com",
         image: voicebridgeImg,
-        color: "blue", // Unique color
+        color: "blue",
     },
     {
         title: "Smart Bite",
@@ -42,7 +42,7 @@ const projects = [
         github: "https://github.com/saimani1232/SmartBite",
         live: "https://smart-bite-beryl.vercel.app/",
         image: smartbiteImg,
-        color: "emerald", // Unique color
+        color: "emerald",
     },
     {
         title: "Melodex",
@@ -52,7 +52,7 @@ const projects = [
         github: "https://github.com/saimani1232/Melodex",
         live: null,
         image: melodexImg,
-        color: "purple", // Unique color
+        color: "purple",
     },
     {
         title: "StormSignal",
@@ -62,51 +62,61 @@ const projects = [
         github: "https://github.com/saimani1232/Rain_Informer_Mailer",
         live: "https://rain-informer-mailer.onrender.com",
         image: stormsignalImg,
-        color: "orange", // Unique color
+        color: "orange",
     },
 ]
 
-// Get color classes for each project
-const getColorClasses = (color: string, theme: string) => {
-    const colors: Record<string, { title: string; shadow: string; border: string }> = {
-        cyan: {
-            title: "group-hover:text-cyan-400",
-            shadow: theme === "dark" ? "group-hover:shadow-cyan-500/25" : "group-hover:shadow-cyan-400/30",
-            border: theme === "dark" ? "group-hover:border-cyan-500/50" : "group-hover:border-cyan-400",
-        },
-        blue: {
-            title: "group-hover:text-blue-400",
-            shadow: theme === "dark" ? "group-hover:shadow-blue-500/25" : "group-hover:shadow-blue-400/30",
-            border: theme === "dark" ? "group-hover:border-blue-500/50" : "group-hover:border-blue-400",
-        },
-        emerald: {
-            title: "group-hover:text-emerald-400",
-            shadow: theme === "dark" ? "group-hover:shadow-emerald-500/25" : "group-hover:shadow-emerald-400/30",
-            border: theme === "dark" ? "group-hover:border-emerald-500/50" : "group-hover:border-emerald-400",
-        },
-        purple: {
-            title: "group-hover:text-purple-400",
-            shadow: theme === "dark" ? "group-hover:shadow-purple-500/25" : "group-hover:shadow-purple-400/30",
-            border: theme === "dark" ? "group-hover:border-purple-500/50" : "group-hover:border-purple-400",
-        },
-        orange: {
-            title: "group-hover:text-orange-400",
-            shadow: theme === "dark" ? "group-hover:shadow-orange-500/25" : "group-hover:shadow-orange-400/30",
-            border: theme === "dark" ? "group-hover:border-orange-500/50" : "group-hover:border-orange-400",
-        },
+// Get inline styles for colored shadows (more visible)
+const getColorStyles = (color: string, isHovered: boolean) => {
+    if (!isHovered) return {}
+
+    const shadowColors: Record<string, string> = {
+        cyan: "0 20px 40px -10px rgba(6, 182, 212, 0.5), 0 10px 20px -5px rgba(6, 182, 212, 0.3)",
+        blue: "0 20px 40px -10px rgba(59, 130, 246, 0.5), 0 10px 20px -5px rgba(59, 130, 246, 0.3)",
+        emerald: "0 20px 40px -10px rgba(16, 185, 129, 0.5), 0 10px 20px -5px rgba(16, 185, 129, 0.3)",
+        purple: "0 20px 40px -10px rgba(168, 85, 247, 0.5), 0 10px 20px -5px rgba(168, 85, 247, 0.3)",
+        orange: "0 20px 40px -10px rgba(249, 115, 22, 0.5), 0 10px 20px -5px rgba(249, 115, 22, 0.3)",
     }
-    return colors[color] || colors.blue
+
+    return { boxShadow: shadowColors[color] || shadowColors.blue }
 }
+
+// Get title hover color
+const getTitleColor = (color: string) => {
+    const colors: Record<string, string> = {
+        cyan: "text-cyan-400",
+        blue: "text-blue-400",
+        emerald: "text-emerald-400",
+        purple: "text-purple-400",
+        orange: "text-orange-400",
+    }
+    return colors[color] || "text-blue-400"
+}
+
+// Get border color for hover
+const getBorderColor = (color: string) => {
+    const colors: Record<string, string> = {
+        cyan: "border-cyan-500",
+        blue: "border-blue-500",
+        emerald: "border-emerald-500",
+        purple: "border-purple-500",
+        orange: "border-orange-500",
+    }
+    return colors[color] || "border-blue-500"
+}
+
+import { useState } from "react"
 
 export function ProjectsSection() {
     const { theme } = useTheme()
+    const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
 
     return (
         <section id="projects" className={`px-6 py-20 ${theme === "dark" ? "bg-slate-900/30" : "bg-slate-100/50"
             }`}>
             <div className="max-w-6xl mx-auto">
-                {/* Section Header */}
-                <div className="mb-12">
+                {/* Section Header with animation */}
+                <div className="mb-12 animate-fade-in">
                     <h2 className="text-3xl font-bold mb-4">
                         <span className={theme === "dark" ? "text-slate-400" : "text-slate-500"}>Featured</span>{" "}
                         <span className={theme === "dark" ? "text-slate-50" : "text-slate-900"}>Projects</span>
@@ -119,83 +129,138 @@ export function ProjectsSection() {
                 {/* Projects Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {projects.map((project, index) => {
-                        const colorClasses = getColorClasses(project.color, theme)
+                        const isHovered = hoveredIndex === index
+                        const titleColorClass = getTitleColor(project.color)
+                        const borderColorClass = getBorderColor(project.color)
 
                         return (
-                            <Card
+                            <div
                                 key={index}
-                                className={`group flex flex-col h-full transition-all duration-300 hover:-translate-y-2 overflow-hidden shadow-lg hover:shadow-2xl ${colorClasses.shadow} ${colorClasses.border}`}
+                                className="group"
+                                onMouseEnter={() => setHoveredIndex(index)}
+                                onMouseLeave={() => setHoveredIndex(null)}
+                                style={{
+                                    animationDelay: `${index * 100}ms`,
+                                }}
                             >
-                                {/* Project Image - Fixed height */}
-                                <div className={`relative h-44 overflow-hidden flex-shrink-0 ${theme === "dark" ? "bg-slate-800" : "bg-slate-200"
-                                    }`}>
-                                    <img
-                                        src={project.image}
-                                        alt={project.title}
-                                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                                    />
-                                    {/* Overlay gradient */}
-                                    <div className={`absolute inset-0 bg-gradient-to-t via-transparent to-transparent opacity-60 ${theme === "dark" ? "from-slate-900" : "from-white"
-                                        }`} />
-                                </div>
+                                <Card
+                                    className={`
+                    flex flex-col h-full overflow-hidden
+                    transition-all duration-500 ease-out
+                    ${isHovered ? `border-2 ${borderColorClass} -translate-y-3 scale-[1.02]` : 'border translate-y-0 scale-100'}
+                    ${theme === "dark" ? "border-slate-700" : "border-slate-200"}
+                  `}
+                                    style={getColorStyles(project.color, isHovered)}
+                                >
+                                    {/* Project Image - Fixed height with zoom animation */}
+                                    <div className={`relative h-44 overflow-hidden flex-shrink-0 ${theme === "dark" ? "bg-slate-800" : "bg-slate-200"
+                                        }`}>
+                                        <img
+                                            src={project.image}
+                                            alt={project.title}
+                                            className={`
+                        w-full h-full object-cover
+                        transition-all duration-700 ease-out
+                        ${isHovered ? 'scale-110 brightness-110' : 'scale-100 brightness-100'}
+                      `}
+                                        />
+                                        {/* Animated overlay gradient */}
+                                        <div className={`
+                      absolute inset-0 bg-gradient-to-t via-transparent to-transparent
+                      transition-opacity duration-500
+                      ${theme === "dark" ? "from-slate-900" : "from-white"}
+                      ${isHovered ? "opacity-40" : "opacity-60"}
+                    `} />
 
-                                {/* Card Header - Fixed height */}
-                                <CardHeader className="flex-row items-start justify-between space-y-0 pb-2 flex-shrink-0">
-                                    <CardTitle className={`text-lg font-bold transition-colors duration-300 ${theme === "dark" ? "text-slate-50" : "text-slate-900"
-                                        } ${colorClasses.title}`}>
-                                        {project.title}
-                                    </CardTitle>
-                                    <div className="flex gap-1 flex-shrink-0">
-                                        <a
-                                            href={project.github}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className={`p-1.5 rounded-md transition-colors ${theme === "dark" ? "hover:bg-slate-800" : "hover:bg-slate-100"
-                                                }`}
-                                            title="View on GitHub"
-                                        >
-                                            <Github className={`w-4 h-4 ${theme === "dark"
-                                                    ? "text-slate-400 hover:text-slate-50"
-                                                    : "text-slate-500 hover:text-slate-900"
-                                                }`} />
-                                        </a>
-                                        {project.live && (
+                                        {/* Glow effect on hover */}
+                                        <div className={`
+                      absolute inset-0 opacity-0 transition-opacity duration-500
+                      ${isHovered ? 'opacity-20' : ''}
+                      bg-gradient-to-br from-transparent via-white to-transparent
+                    `} />
+                                    </div>
+
+                                    {/* Card Header */}
+                                    <CardHeader className="flex-row items-start justify-between space-y-0 pb-2 flex-shrink-0">
+                                        <CardTitle className={`
+                      text-lg font-bold transition-all duration-300
+                      ${theme === "dark" ? "text-slate-50" : "text-slate-900"}
+                      ${isHovered ? titleColorClass : ''}
+                    `}>
+                                            {project.title}
+                                        </CardTitle>
+                                        <div className="flex gap-1 flex-shrink-0">
                                             <a
-                                                href={project.live}
+                                                href={project.github}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className={`p-1.5 rounded-md transition-colors ${theme === "dark" ? "hover:bg-slate-800" : "hover:bg-slate-100"
-                                                    }`}
-                                                title="View Live Demo"
+                                                className={`
+                          p-1.5 rounded-md transition-all duration-300
+                          ${theme === "dark" ? "hover:bg-slate-800" : "hover:bg-slate-100"}
+                          ${isHovered ? 'scale-110' : 'scale-100'}
+                        `}
+                                                title="View on GitHub"
                                             >
-                                                <ExternalLink className="w-4 h-4 text-emerald-500" />
+                                                <Github className={`w-4 h-4 transition-colors duration-300 ${theme === "dark"
+                                                        ? "text-slate-400 hover:text-slate-50"
+                                                        : "text-slate-500 hover:text-slate-900"
+                                                    }`} />
                                             </a>
-                                        )}
-                                    </div>
-                                </CardHeader>
+                                            {project.live && (
+                                                <a
+                                                    href={project.live}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className={`
+                            p-1.5 rounded-md transition-all duration-300
+                            ${theme === "dark" ? "hover:bg-slate-800" : "hover:bg-slate-100"}
+                            ${isHovered ? 'scale-110' : 'scale-100'}
+                          `}
+                                                    title="View Live Demo"
+                                                >
+                                                    <ExternalLink className="w-4 h-4 text-emerald-500" />
+                                                </a>
+                                            )}
+                                        </div>
+                                    </CardHeader>
 
-                                {/* Card Content - Flex grow to fill space */}
-                                <CardContent className="flex-1 pt-0 flex flex-col">
-                                    <p className={`text-sm mb-4 line-clamp-2 ${theme === "dark" ? "text-slate-400" : "text-slate-600"
-                                        }`}>{project.description}</p>
+                                    {/* Card Content */}
+                                    <CardContent className="flex-1 pt-0 flex flex-col">
+                                        <p className={`text-sm mb-4 line-clamp-2 transition-colors duration-300 ${theme === "dark" ? "text-slate-400" : "text-slate-600"
+                                            }`}>{project.description}</p>
 
-                                    {/* Metric box - Fixed at bottom of content */}
-                                    <div className="mt-auto p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20">
-                                        <span className="text-emerald-500 text-xs font-medium line-clamp-1">
-                                            {project.metric}
-                                        </span>
-                                    </div>
-                                </CardContent>
+                                        {/* Metric box with pulse animation on hover */}
+                                        <div className={`
+                      mt-auto p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20
+                      transition-all duration-300
+                      ${isHovered ? 'bg-emerald-500/20 border-emerald-500/40' : ''}
+                    `}>
+                                            <span className="text-emerald-500 text-xs font-medium line-clamp-1">
+                                                {project.metric}
+                                            </span>
+                                        </div>
+                                    </CardContent>
 
-                                {/* Card Footer - Fixed height */}
-                                <CardFooter className="flex-wrap gap-1.5 pt-0 flex-shrink-0">
-                                    {project.tech.map((tech, techIndex) => (
-                                        <Badge key={techIndex} variant="secondary" className="text-xs px-2 py-0.5">
-                                            {tech}
-                                        </Badge>
-                                    ))}
-                                </CardFooter>
-                            </Card>
+                                    {/* Card Footer */}
+                                    <CardFooter className="flex-wrap gap-1.5 pt-0 flex-shrink-0">
+                                        {project.tech.map((tech, techIndex) => (
+                                            <Badge
+                                                key={techIndex}
+                                                variant="secondary"
+                                                className={`
+                          text-xs px-2 py-0.5 transition-all duration-300
+                          ${isHovered ? 'scale-105' : 'scale-100'}
+                        `}
+                                                style={{
+                                                    transitionDelay: `${techIndex * 50}ms`
+                                                }}
+                                            >
+                                                {tech}
+                                            </Badge>
+                                        ))}
+                                    </CardFooter>
+                                </Card>
+                            </div>
                         )
                     })}
                 </div>
